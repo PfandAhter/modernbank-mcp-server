@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: mcp-service
+  main:
+    banner-mode: off
+
+gemini:
+  api:
+    key: #YOUR-GEMINI-API-KEY
+
+server:
+  port: 8090
+
+feign:
+  client:
+    account-service:
+      url: http://localhost:8084/api/v1
+      getAccounts: /account/getv2
+    transaction-service:
+      url: http://localhost:8083/api/v1
+      getTransactions: /transaction/transactionsv2
+
+services:
+  transaction:
+    url: http://localhost:8083/api/v1/transaction
+  payment:
+    url: http://localhost:8085/api/v1/payment
