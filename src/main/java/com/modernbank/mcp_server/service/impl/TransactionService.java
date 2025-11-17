@@ -2,7 +2,7 @@ package com.modernbank.mcp_server.service.impl;
 
 import com.modernbank.mcp_server.api.client.TransactionServiceClient;
 import com.modernbank.mcp_server.api.request.GetAllTransactionsRequest;
-import com.modernbank.mcp_server.api.request.TransferMoneyBetweenUsersRequest;
+import com.modernbank.mcp_server.api.request.TransferMoneyRequest;
 import com.modernbank.mcp_server.service.ServiceHandler;
 import feign.FeignException;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +24,8 @@ public class TransactionService implements ServiceHandler {
 
         return switch (functionName) {
             case "transaction_list" -> handleTransactionList(parameters, userId, userEmail);
-            case "transaction_create" -> handleTransactionCreate(parameters, userId, userEmail);
+            case "transfer_money" -> handleTransactionCreate(parameters, userId, userEmail);
+            //case "transaction_create" -> handleTransactionCreate(parameters, userId, userEmail);
             case "ATM_transaction_create" -> handleATMTransaction(parameters, userId, userEmail);
             default -> throw new IllegalArgumentException("Unknown function: " + functionName);
         };
@@ -58,22 +59,23 @@ public class TransactionService implements ServiceHandler {
 
     private Object handleTransactionCreate(Map<String, Object> parameters, String userId, String userEmail) {
         // Burada yeni işlem oluşturma mantığı
-        Map<String, Object> body = Map.of(
+        /*Map<String, Object> body = Map.of(
                 "userId", userId,
                 "amount", parameters.getOrDefault("amount", 0),
                 "type", parameters.getOrDefault("type", "EXPENSE"),
                 "description", parameters.getOrDefault("description", "Manual transaction")
-        );
+        );*/
 
-        TransferMoneyBetweenUsersRequest request = new TransferMoneyBetweenUsersRequest();
+        TransferMoneyRequest request = new TransferMoneyRequest();
 
         request.setFromIBAN((String)parameters.getOrDefault("fromIBAN",""));
         request.setToIBAN((String)parameters.getOrDefault("toIBAN",""));
         request.setAmount((Integer)parameters.getOrDefault("amount",0));
-        request.setDescription((String)parameters.getOrDefault("description","Manual transaction"));
+        request.setDescription((String)parameters.getOrDefault("description","Automatic transaction"));
         request.setToFirstName((String)parameters.getOrDefault("toFirstName",""));
         request.setToSecondName((String)parameters.getOrDefault("toSecondName",""));
         request.setToLastName((String)parameters.getOrDefault("toLastName",""));
+        request.setByAi("TRUE");
         request.setUserEmail(userEmail);
         request.setUserId(userId);
 
