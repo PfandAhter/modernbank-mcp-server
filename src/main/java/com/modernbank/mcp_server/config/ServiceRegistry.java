@@ -24,6 +24,7 @@ public class ServiceRegistry {
         register("transaction_list", transactionService);
         register("get_user_accounts", accountService);
         register("get_user_account_details", accountService);
+        register("get_saved_accounts", accountService);
         register("transfer_money", transactionService); //TODO: HAndle et bunu duzelt...
     }
 

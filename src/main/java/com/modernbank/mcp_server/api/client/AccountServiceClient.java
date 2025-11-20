@@ -2,6 +2,8 @@ package com.modernbank.mcp_server.api.client;
 
 import com.modernbank.mcp_server.api.request.BaseRequest;
 import com.modernbank.mcp_server.api.request.GetAccountDetailsRequest;
+import com.modernbank.mcp_server.api.request.GetSavedAccountsRequest;
+import com.modernbank.mcp_server.api.response.GetSavedAccountsResponse;
 import com.modernbank.mcp_server.api.response.GetAccountDetailsResponse;
 import com.modernbank.mcp_server.api.response.GetAccountsResponse;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -16,4 +18,7 @@ public interface AccountServiceClient {
 
     @PostMapping("${feign.client.account-service.getAccountDetails}")
     GetAccountDetailsResponse getAccountDetails(@RequestBody GetAccountDetailsRequest request);
+
+    @PostMapping("${feign.client.account-service.getSavedAccounts}")
+    GetSavedAccountsResponse getSavedAccounts(@RequestBody GetSavedAccountsRequest request);
 }

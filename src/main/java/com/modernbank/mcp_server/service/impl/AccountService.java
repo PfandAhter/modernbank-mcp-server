@@ -3,6 +3,7 @@ package com.modernbank.mcp_server.service.impl;
 import com.modernbank.mcp_server.api.client.AccountServiceClient;
 import com.modernbank.mcp_server.api.request.BaseRequest;
 import com.modernbank.mcp_server.api.request.GetAccountDetailsRequest;
+import com.modernbank.mcp_server.api.request.GetSavedAccountsRequest;
 import com.modernbank.mcp_server.service.ServiceHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,6 +25,7 @@ public class AccountService implements ServiceHandler {
 
         return switch (functionName) {
             case "get_user_accounts" -> handleGetAccountList(parameters, userId, userEmail);
+            case "get_saved_accounts" -> handleGetSavedAccountList(parameters, userId, userEmail);
             case "get_user_account_details" -> handleGetAccountDetails(parameters, userId, userEmail);
             default -> throw new IllegalArgumentException("Unknown function: " + functionName);
         };
@@ -37,6 +39,20 @@ public class AccountService implements ServiceHandler {
                 .build();
         try{
             return accountClient.getAccounts(baseRequest);
+        }catch (Exception e) {
+            throw new RuntimeException("Account service Get Account List error: " + e.getMessage(), e);
+        }
+    }
+
+    private Object handleGetSavedAccountList(Map<String, Object> parameters, String userId, String userEmail) {
+        // İşlem listesini alma işlemleri
+        GetSavedAccountsRequest request = new GetSavedAccountsRequest();
+        request.setQuery((String) parameters.getOrDefault("query", ""));
+        request.setUserId(userId);
+        request.setUserEmail(userEmail);
+
+        try{
+            return accountClient.getSavedAccounts(request);
         }catch (Exception e) {
             throw new RuntimeException("Account service Get Account List error: " + e.getMessage(), e);
         }

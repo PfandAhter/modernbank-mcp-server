@@ -1,7 +1,7 @@
 package com.modernbank.mcp_server.api.client;
 
 import com.modernbank.mcp_server.api.request.GetAllTransactionsRequest;
-import com.modernbank.mcp_server.api.request.TransferMoneyBetweenUsersRequest;
+import com.modernbank.mcp_server.api.request.TransferMoneyRequest;
 import com.modernbank.mcp_server.api.response.BaseResponse;
 import com.modernbank.mcp_server.api.response.GetTransactionsResponse;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -17,5 +17,5 @@ public interface TransactionServiceClient {
     GetTransactionsResponse getTransactions(@RequestBody GetAllTransactionsRequest request);
 
     @PostMapping("${feign.client.transaction-service.transferMoney}")
-    BaseResponse transferMoneyBetweenAccounts(@RequestBody TransferMoneyBetweenUsersRequest request);
+    BaseResponse transferMoneyBetweenAccounts(@RequestBody TransferMoneyRequest request);
 }

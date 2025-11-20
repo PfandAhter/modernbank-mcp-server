@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class TransferMoneyBetweenUsersRequest extends BaseRequest{
+public class TransferMoneyRequest extends BaseRequest{
     private String fromIBAN;
 
     private String toIBAN;
@@ -19,4 +19,6 @@ public class TransferMoneyBetweenUsersRequest extends BaseRequest{
     private String toSecondName;
 
     private String toLastName;
+
+    private String byAi;
 }
